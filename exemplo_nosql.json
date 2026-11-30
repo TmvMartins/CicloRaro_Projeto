@@ -1,0 +1,19 @@
+{
+  "_id": "CR-001",
+  "categoria": "Motor eletrico",
+  "descricao": "Motor usado com ima permanente",
+  "massa_kg": 12.5,
+  "procedencia_declarada": "Empresa parceira ficticia",
+  "data_recebimento": "2026-11-04",
+  "classificacao": "Potencial para terras raras",
+  "situacao": "Encaminhado",
+  "encaminhamento": {
+    "destino": "Unidade especializada ficticia",
+    "data": "2026-11-05"
+  },
+  "historico": [
+    { "evento": "Cadastro", "detalhes": "Material recebido" },
+    { "evento": "Classificacao", "detalhes": "Potencial para terras raras" },
+    { "evento": "Encaminhamento", "detalhes": "Enviado para unidade especializada" }
+  ]
+}

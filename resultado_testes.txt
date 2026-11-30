@@ -1,0 +1,10 @@
+test_01_cadastro_e_consulta (__main__.TesteCicloRaro.test_01_cadastro_e_consulta) ... ok
+test_02_validacoes (__main__.TesteCicloRaro.test_02_validacoes) ... ok
+test_03_classificacao_situacao (__main__.TesteCicloRaro.test_03_classificacao_situacao) ... ok
+test_04_encaminhamento_e_historico (__main__.TesteCicloRaro.test_04_encaminhamento_e_historico) ... ok
+test_05_relatorios_banco_persistencia_e_rede (__main__.TesteCicloRaro.test_05_relatorios_banco_persistencia_e_rede) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.122s
+
+OK

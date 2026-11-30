@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CicloRaro - painel de gestão de resíduos eletroeletrônicos">
+  <title>CicloRaro · Gestão inteligente</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#dashboard" data-view="dashboard">
+        <span class="brand-mark">CR</span>
+        <span><strong>Ciclo<span>Raro</span></strong><small>gestão circular</small></span>
+      </a>
+      <div class="mode-badge"><span></span> Modo web local · dados demonstrativos</div>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <p class="nav-label">Painel</p>
+        <button class="nav-item active" data-view="dashboard"><i>⌂</i> Visão geral</button>
+        <button class="nav-item" data-view="materials"><i>▤</i> Materiais</button>
+        <p class="nav-label">Operações</p>
+        <button class="nav-item" data-view="register"><i>＋</i> Receber material</button>
+        <button class="nav-item" data-view="operations"><i>⇄</i> Triagem e destino</button>
+        <p class="nav-label">Análises</p>
+        <button class="nav-item" data-view="reports"><i>▥</i> Relatórios</button>
+        <button class="nav-item" data-view="history"><i>◷</i> Histórico</button>
+        <p class="nav-label">Projeto</p>
+        <button class="nav-item" data-view="docs"><i>◇</i> Sobre o sistema</button>
+      </nav>
+      <div class="sidebar-foot">
+        <span class="db-dot"></span>
+        <div><strong>Persistência ativa</strong><small>Dados guardados neste navegador</small></div>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>CICLORARO</span><b>/</b><strong id="page-kicker">VISÃO GERAL</strong></div>
+        <div class="top-actions">
+          <button class="icon-button" id="theme-toggle" title="Alternar tema" aria-label="Alternar tema">☼</button>
+          <button class="outline-button" data-view="docs">Documentação <span>↗</span></button>
+        </div>
+      </header>
+
+      <section id="view-dashboard" class="view active">
+        <div class="hero">
+          <div><p class="eyebrow">PAINEL OPERACIONAL · <span id="today-label"></span></p><h1>Olá, operador<span>.</span></h1><p class="hero-copy">Acompanhe o ciclo dos materiais eletroeletrônicos, da entrada ao encaminhamento.</p></div>
+          <button class="primary-button" data-view="register"><span>＋</span> Novo recebimento</button>
+        </div>
+        <div class="metric-grid">
+          <article class="metric-card accent"><div class="metric-icon">▤</div><p>Materiais registrados</p><strong id="metric-total">0</strong><small id="metric-total-note">lotes no sistema</small></article>
+          <article class="metric-card"><div class="metric-icon green">◌</div><p>Massa catalogada</p><strong id="metric-mass">0,000 <em>kg</em></strong><small>peso total recebido</small></article>
+          <article class="metric-card"><div class="metric-icon orange">◷</div><p>Em processamento</p><strong id="metric-processing">0</strong><small>aguardando destinação</small></article>
+          <article class="metric-card"><div class="metric-icon purple">✓</div><p>Encaminhados</p><strong id="metric-sent">0</strong><small id="metric-sent-note">destinações registradas</small></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel chart-panel"><div class="panel-heading"><div><p class="eyebrow">DISTRIBUIÇÃO</p><h2>Materiais por situação</h2></div><button class="text-button" data-view="reports">Ver relatório ↗</button></div><div class="status-chart" id="status-chart"></div></article>
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">ATIVIDADE RECENTE</p><h2>Últimos registros</h2></div><button class="text-button" data-view="history">Histórico ↗</button></div><div id="recent-list" class="activity-list"></div></article>
+        </div>
+        <article class="panel quick-panel"><div><p class="eyebrow">FLUXO DE TRABALHO</p><h2>O que você quer fazer?</h2></div><div class="quick-actions"><button data-view="register"><b>＋</b><span><strong>Cadastrar lote</strong><small>Registrar um novo recebimento</small></span><i>→</i></button><button data-view="operations"><b>⇄</b><span><strong>Atualizar operação</strong><small>Classificar, mudar situação ou destinar</small></span><i>→</i></button><button data-view="materials"><b>⌕</b><span><strong>Consultar materiais</strong><small>Lista e detalhes completos</small></span><i>→</i></button></div></article>
+      </section>
+
+      <section id="view-materials" class="view">
+        <div class="page-title"><div><p class="eyebrow">RF02 · CONSULTA</p><h1>Materiais</h1><p>Todos os lotes recebidos em um só lugar.</p></div><button class="primary-button" data-view="register">＋ Novo material</button></div>
+        <div class="toolbar"><label class="search-box">⌕<input id="material-search" placeholder="Buscar por ID, categoria ou situação..."></label><select id="material-filter"><option value="">Todas as situações</option><option>Recebido</option><option>Em triagem</option><option>Classificado</option><option>Aguardando destinacao</option><option>Encaminhado</option></select></div>
+        <article class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>IDENTIFICADOR</th><th>CATEGORIA</th><th>MASSA</th><th>SITUAÇÃO</th><th>RECEBIDO EM</th><th></th></tr></thead><tbody id="materials-table"></tbody></table></div><div class="empty-state hidden" id="materials-empty">Nenhum material encontrado.</div></article>
+      </section>
+
+      <section id="view-register" class="view">
+        <div class="page-title"><div><p class="eyebrow">RF01 · RECEBIMENTO</p><h1>Cadastrar material</h1><p>Registre um novo lote recebido pela CicloRaro.</p></div><div class="step-tag">01 <span>/</span> RECEBER</div></div>
+        <form class="form-layout" id="register-form"><article class="panel form-panel"><div class="form-section"><h2>Identificação do lote</h2><p class="section-copy">Os campos com <b>*</b> são obrigatórios.</p><div class="form-grid"><label>ID do material *<input name="id" maxlength="30" placeholder="Ex.: CR-001" required></label><label>Categoria *<select name="categoria" required><option value="">Selecione uma categoria</option><option>Motor eletrico</option><option>Ima industrial</option><option>Equipamento eletronico</option><option>Componente industrial</option><option>Outro</option></select></label><label class="full">Descrição *<textarea name="descricao" maxlength="150" rows="3" placeholder="Descreva o material recebido" required></textarea></label></div></div><div class="form-section"><h2>Dados de recebimento</h2><div class="form-grid"><label>Massa em quilogramas *<div class="input-suffix"><input name="massa" type="number" min="0" max="1000000000" step="0.001" placeholder="0,000" required><span>kg</span></div></label><label>Data de recebimento *<input name="data" type="date" required></label><label class="full">Procedência declarada *<input name="procedencia" maxlength="120" placeholder="Empresa ou origem informada" required></label></div></div><div class="form-footer"><span class="form-hint">O material será criado com situação <b>Recebido</b>.</span><button type="reset" class="ghost-button">Limpar</button><button type="submit" class="primary-button">Salvar recebimento <span>→</span></button></div></article></form>
+      </section>
+
+      <section id="view-operations" class="view">
+        <div class="page-title"><div><p class="eyebrow">RF03 · RF04 · OPERAÇÕES</p><h1>Triagem e destino</h1><p>Avance cada material pelas etapas do ciclo operacional.</p></div></div>
+        <div class="operation-grid">
+          <article class="panel operation-card"><span class="operation-number">01</span><div class="operation-symbol">◈</div><h2>Classificar</h2><p>Defina o potencial ou a destinação técnica do material.</p><form id="class-form"><label>Material<select name="id" class="material-options" required></select></label><label>Classificação<select name="classificacao" required><option value="">Selecione</option><option>Potencial para terras raras</option><option>Potencial para minerais criticos</option><option>Reaproveitamento de componentes</option><option>Reciclagem especializada</option></select></label><button class="primary-button" type="submit">Classificar material <span>→</span></button></form></article>
+          <article class="panel operation-card"><span class="operation-number">02</span><div class="operation-symbol orange">◴</div><h2>Atualizar situação</h2><p>Registre o avanço da triagem até a preparação do destino.</p><form id="status-form"><label>Material<select name="id" class="material-options" required></select></label><label>Nova situação<select name="situacao" required><option value="">Selecione</option><option>Em triagem</option><option>Aguardando destinacao</option></select></label><button class="primary-button" type="submit">Atualizar situação <span>→</span></button></form></article>
+          <article class="panel operation-card"><span class="operation-number">03</span><div class="operation-symbol purple">↗</div><h2>Encaminhar</h2><p>Registre a unidade especializada e conclua o ciclo do lote.</p><form id="dest-form"><label>Material<select name="id" class="material-options" required></select></label><label>Destino<input name="destino" maxlength="120" placeholder="Unidade especializada" required></label><label>Data de encaminhamento<input name="data" type="date" required></label><button class="primary-button" type="submit">Registrar destino <span>→</span></button></form></article>
+        </div>
+        <div class="notice"><b>Regra do fluxo:</b> um material precisa ser classificado antes de ser colocado como <em>Aguardando destinacao</em> ou encaminhado. Depois de encaminhado, o registro não pode ser alterado.</div>
+      </section>
+
+      <section id="view-reports" class="view">
+        <div class="page-title"><div><p class="eyebrow">RF05 · ANÁLISES</p><h1>Relatórios</h1><p>Quantidades e massas agrupadas por categoria ou situação.</p></div></div>
+        <div class="report-tabs"><button class="report-tab active" data-report="CATEGORIA">Por categoria</button><button class="report-tab" data-report="SITUACAO">Por situação</button></div>
+        <article class="panel report-panel"><div class="panel-heading"><div><p class="eyebrow" id="report-eyebrow">RELATÓRIO POR CATEGORIA</p><h2 id="report-title">Distribuição dos materiais</h2></div><span class="report-total" id="report-total"></span></div><div id="report-content"></div></article>
+      </section>
+
+      <section id="view-history" class="view">
+        <div class="page-title"><div><p class="eyebrow">RASTREABILIDADE · RF06</p><h1>Histórico</h1><p>Cada mudança fica registrada para consulta.</p></div><label class="history-select">Material<select id="history-material"></select></label></div>
+        <article class="panel history-panel" id="history-content"></article>
+      </section>
+
+      <section id="view-docs" class="view">
+        <div class="page-title"><div><p class="eyebrow">PROJETO CICLORARO</p><h1>Sobre o sistema</h1><p>Uma visão clara de tudo que o protótipo acadêmico faz.</p></div></div>
+        <div class="docs-grid"><article class="panel doc-main"><span class="doc-icon">◉</span><h2>Gestão responsável de materiais críticos</h2><p>O CicloRaro registra recebimento, classificação, situação e encaminhamento de resíduos eletroeletrônicos que podem conter terras raras ou minerais críticos. Cada registro representa um lote com massa em quilogramas.</p><div class="capability-list"><div><b>01</b><span><strong>Recebimento e consulta</strong><small>Cadastro completo, lista e busca detalhada por identificador.</small></span></div><div><b>02</b><span><strong>Triagem e classificação</strong><small>Controle de potencial, situação e regras de avanço.</small></span></div><div><b>03</b><span><strong>Destinação rastreável</strong><small>Unidade de destino, data e histórico de cada mudança.</small></span></div><div><b>04</b><span><strong>Relatórios gerenciais</strong><small>Contagem de lotes e soma de massas por categoria ou situação.</small></span></div></div></article><div class="docs-side"><article class="panel"><p class="eyebrow">ARQUITETURA</p><h2>Como funciona</h2><div class="architecture"><span>Interface web</span><i>↓</i><span>Regras de negócio</span><i>↓</i><span>Persistência local</span></div><p class="muted">Esta interface reproduz as regras do programa C11 para uma demonstração visual no navegador.</p></article>                <article class="panel links-panel"><p class="eyebrow">ARQUIVOS DO PROJETO</p><a href="README.md" target="_blank">README e instruções <span>↗</span></a><a href="cicloraro.c" target="_blank">Código-fonte em C <span>↗</span></a><a href="schema.sql" target="_blank">Modelo SQL SQLite <span>↗</span></a><a href="dados_demonstracao.sql" target="_blank">Dados fictícios de demonstração <span>↗</span></a><a href="exemplo_nosql.json" target="_blank">Exemplo conceitual NoSQL <span>↗</span></a><a href="arquitetura_sprints_banca.md" target="_blank">Arquitetura e sprints <span>↗</span></a><div class="data-actions"><p class="eyebrow">DADOS DA DEMONSTRAÇÃO</p><button id="export-json" class="outline-button">Exportar backup JSON <span>↓</span></button><button id="export-csv" class="outline-button">Exportar lista CSV <span>↓</span></button><button id="reset-demo" class="ghost-button">Restaurar base demonstrativa</button></div></article></div></div>
+        <div class="disclaimer"><strong>Importante:</strong> o modo web usa o armazenamento deste navegador e não substitui o executável C, o SQLite em disco ou o cliente-servidor TCP. O protótipo não implementa autenticação, TLS, recuperação química, sensores ou reciclagem física.</div>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <dialog id="detail-dialog"><button class="dialog-close" aria-label="Fechar">×</button><div id="detail-content"></div></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
