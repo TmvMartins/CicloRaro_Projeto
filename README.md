@@ -1,6 +1,6 @@
 # CicloRaro_Projeto
 
-CicloRaro — Sistema de Gestão de Resíduos Eletroeletrônicos
+Sistema de Gestão de Resíduos Eletroeletrônicos
 Projeto acadêmico (UNIP, PIM 2026) — protótipo implementado em C11, com banco de dados SQLite e comunicação TCP/IP. Todos os dados utilizados nas demonstrações e testes são fictícios.
 
 O CicloRaro controla registros de recebimento, classificação, situação e encaminhamento de materiais que podem conter terras raras ou minerais críticos. Não realiza reciclagem física, rastreamento por sensores nem recuperação química.
